@@ -1,0 +1,39 @@
+{
+  "name": "taskflow-cli",
+  "version": "1.0.0",
+  "description": "Harness Engineering 示例 - TaskFlow CLI 工具",
+  "main": "dist/index.js",
+  "bin": {
+    "taskflow": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "postinstall": "node -e \"if (require('os').platform() === 'win32') { require('child_process').exec('npm run build'); }\""
+  },
+  "keywords": [
+    "cli",
+    "taskflow",
+    "harness-engineering",
+    "testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.7",
+    "commander": "^12.0.0",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ]
+}
