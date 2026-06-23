@@ -2,6 +2,8 @@
 
 A task management system built on the [Harness Engineering](docs/methodology.md) methodology. Through the CLI + Skills architecture, AI Agents can drive business process testing using natural language.
 
+> **中文版**: [README-zh.md](README-zh.md)
+
 ## Project Structure
 
 ```
@@ -118,9 +120,9 @@ See [tests/test-cases.md](tests/test-cases.md) for full test cases.
 
 ## Documentation
 
-- [Methodology Paper](docs/methodology.md) - Complete Harness Engineering AI testing methodology
-- [Deployment Guide](docs/deployment.md) - Environment requirements, deployment steps, production config
-- [Operations Manual](docs/operations.md) - Command reference, parameters, common workflows
+- [Methodology Paper](docs/methodology.md) - Harness Engineering methodology
+- [Deployment Guide](docs/deployment.md) / [部署文档](docs/deployment-zh.md)
+- [Operations Manual](docs/operations.md) / [操作手册](docs/operations-zh.md)
 
 ## Tech Stack
 
