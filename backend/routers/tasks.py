@@ -121,7 +121,23 @@ def update_task_status(
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
 
-    task.status = ModelTaskStatus(status_data.status.value)
+    # Validate status transition
+    VALID_TRANSITIONS = {
+        "pending": {"in_progress", "cancelled"},
+        "in_progress": {"completed", "cancelled"},
+        "completed": set(),
+        "cancelled": set(),
+    }
+    current_status = task.status.value
+    new_status = status_data.status.value
+    if new_status not in VALID_TRANSITIONS.get(current_status, set()):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid status transition: {current_status} -> {new_status}. "
+                   f"Allowed transitions from '{current_status}': {sorted(VALID_TRANSITIONS.get(current_status, set())) or 'none (terminal state)'}"
+        )
+
+    task.status = ModelTaskStatus(new_status)
     db.commit()
     db.refresh(task)
 

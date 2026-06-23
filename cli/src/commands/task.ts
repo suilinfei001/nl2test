@@ -17,7 +17,7 @@ export function registerTaskCommands(program: Command): void {
     .option('--description <description>', 'Task description')
     .option('--priority <priority>', 'Priority (low, medium, high)', 'medium')
     .option('--assignee <assignee>', 'Assignee username')
-    .option('--created-by <username>', 'Creator username', 'system')
+    .requiredOption('--created-by <username>', 'Creator username')
     .action(async (options) => {
       try {
         const input: TaskCreateInput = {
